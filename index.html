@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLAN CRACK — Official</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  /* ===================== VARIABLES & RESET ===================== */
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --bg3: #1a1a1a;
+    --surface: #1e1e1e;
+    --border: #2a2a2a;
+    --text: #e8e8e8;
+    --text-dim: #888;
+    --text-muted: #555;
+    --white: #ffffff;
+    --glow: rgba(255,255,255,0.9);
+    --glow-soft: rgba(255,255,255,0.15);
+    --accent: #d0d0d0;
+  }
+  .light {
+    --bg: #f0f0f0;
+    --bg2: #e8e8e8;
+    --bg3: #ddd;
+    --surface: #ffffff;
+    --border: #ccc;
+    --text: #111;
+    --text-dim: #444;
+    --text-muted: #888;
+    --glow-soft: rgba(0,0,0,0.08);
+    --accent: #333;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+    transition: background 0.4s, color 0.4s;
+  }
+  ::selection { background: #fff3; color: #fff; }
+
+  /* ===================== PARTICLES ===================== */
+  #particles-canvas {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  /* ===================== INTRO SCREEN ===================== */
+  #intro {
+    position: fixed; inset: 0;
+    background: #000;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    animation: introFade 0.6s ease 3.2s forwards;
+  }
+  @keyframes introFade {
+    to { opacity: 0; pointer-events: none; }
+  }
+  .intro-eagle {
+    font-size: 100px;
+    animation: eagleIn 0.8s cubic-bezier(0.34,1.56,0.64,1) 0.3s both;
+    filter: drop-shadow(0 0 40px #fff8) drop-shadow(0 0 80px #fff3);
+  }
+  @keyframes eagleIn {
+    from { transform: scale(0) rotate(-20deg); opacity: 0; }
+    to { transform: scale(1) rotate(0); opacity: 1; }
+  }
+  .intro-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(60px, 12vw, 120px);
+    letter-spacing: 0.2em;
+    color: #fff;
+    animation: titleIn 0.9s cubic-bezier(0.22,1,0.36,1) 0.8s both;
+    text-shadow:
+      0 0 20px #fff,
+      0 0 60px #fff8,
+      0 0 120px #fff4,
+      0 0 200px #fff2;
+  }
+  @keyframes titleIn {
+    from { transform: translateY(30px) scale(0.8); opacity: 0; letter-spacing: 0.5em; }
+    to { transform: translateY(0) scale(1); opacity: 1; letter-spacing: 0.2em; }
+  }
+  .intro-sub {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 16px;
+    letter-spacing: 0.4em;
+    color: #888;
+    animation: fadeUp 0.8s ease 1.5s both;
+  }
+  .intro-bar {
+    width: 200px; height: 2px;
+    background: #222;
+    border-radius: 2px;
+    overflow: hidden;
+    animation: fadeUp 0.5s ease 1.8s both;
+  }
+  .intro-bar-fill {
+    height: 100%;
+    background: #fff;
+    width: 0%;
+    animation: barFill 1.2s ease 2s both;
+    box-shadow: 0 0 10px #fff;
+  }
+  @keyframes barFill { to { width: 100%; } }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .intro-scan {
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(255,255,255,0.015) 2px,
+      rgba(255,255,255,0.015) 4px
+    );
+    pointer-events: none;
+    animation: scanMove 8s linear infinite;
+  }
+  @keyframes scanMove {
+    from { background-position-y: 0; }
+    to { background-position-y: 100px; }
+  }
+
+  /* ===================== NAVBAR ===================== */
+  #navbar {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 32px;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.4s;
+    animation: navSlide 0.6s ease 3.8s both;
+  }
+  .light #navbar { background: rgba(240,240,240,0.9); }
+  @keyframes navSlide {
+    from { transform: translateY(-100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 22px;
+    letter-spacing: 0.15em;
+    color: var(--white);
+    text-decoration: none;
+    text-shadow: 0 0 15px rgba(255,255,255,0.5);
+  }
+  .nav-logo span { font-size: 24px; }
+  .nav-links {
+    display: flex; align-items: center; gap: 8px;
+    list-style: none;
+  }
+  .nav-links a {
+    display: block;
+    padding: 6px 18px;
+    border-radius: 50px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: all 0.3s;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    color: var(--white);
+    border-color: var(--border);
+    background: var(--surface);
+    box-shadow: 0 0 20px rgba(255,255,255,0.05);
+  }
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+  .btn-theme {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s;
+  }
+  .btn-theme:hover { border-color: #555; background: var(--bg3); transform: rotate(20deg); }
+  .btn-discord-nav {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 20px;
+    border-radius: 50px;
+    background: var(--white);
+    color: #000;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+  }
+  .btn-discord-nav:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(255,255,255,0.3);
+  }
+
+  /* ===================== MAIN CONTENT ===================== */
+  main {
+    position: relative;
+    z-index: 1;
+    animation: mainReveal 0.8s ease 3.6s both;
+  }
+  @keyframes mainReveal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* ===================== SECTION BASE ===================== */
+  section {
+    min-height: 100vh;
+    padding: 120px 40px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .section-tag {
+    display: inline-block;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    padding: 4px 12px;
+    border: 1px solid var(--border);
+    border-radius: 50px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(48px, 7vw, 80px);
+    letter-spacing: 0.08em;
+    color: var(--white);
+    line-height: 0.95;
+    margin-bottom: 48px;
+  }
+  .section-divider {
+    width: 60px; height: 2px;
+    background: var(--white);
+    margin-bottom: 40px;
+    box-shadow: 0 0 10px rgba(255,255,255,0.5);
+  }
+
+  /* ===================== HOME SECTION ===================== */
+  #home {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 100vh;
+    padding-top: 80px;
+    max-width: 100%;
+  }
+  .home-eagle {
+    font-size: 80px;
+    margin-bottom: 20px;
+    animation: float 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 30px rgba(255,255,255,0.4));
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-15px) rotate(3deg); }
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(80px, 15vw, 180px);
+    letter-spacing: 0.1em;
+    color: #fff;
+    line-height: 0.85;
+    position: relative;
+    text-shadow:
+      0 0 30px rgba(255,255,255,0.8),
+      0 0 60px rgba(255,255,255,0.5),
+      0 0 120px rgba(255,255,255,0.3),
+      0 0 200px rgba(255,255,255,0.15);
+    animation: pulseGlow 3s ease-in-out infinite;
+  }
+  @keyframes pulseGlow {
+    0%, 100% {
+      text-shadow:
+        0 0 30px rgba(255,255,255,0.8),
+        0 0 60px rgba(255,255,255,0.5),
+        0 0 120px rgba(255,255,255,0.3),
+        0 0 200px rgba(255,255,255,0.15);
+    }
+    50% {
+      text-shadow:
+        0 0 50px rgba(255,255,255,1),
+        0 0 100px rgba(255,255,255,0.7),
+        0 0 180px rgba(255,255,255,0.4),
+        0 0 300px rgba(255,255,255,0.2);
+    }
+  }
+  .hero-sub {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: clamp(13px, 2vw, 17px);
+    letter-spacing: 0.6em;
+    color: var(--text-muted);
+    margin: 20px 0 48px;
+    text-transform: uppercase;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    max-width: 600px;
+    width: 100%;
+    margin-bottom: 48px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--border);
+  }
+  .stat-card {
+    background: var(--surface);
+    padding: 28px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .stat-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  }
+  .stat-card:hover { background: var(--bg3); }
+  .stat-num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 42px;
+    color: var(--white);
+    letter-spacing: 0.05em;
+    display: block;
+    text-shadow: 0 0 20px rgba(255,255,255,0.4);
+  }
+  .stat-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-top: 4px;
+    display: block;
+  }
+  .btn-main {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 40px;
+    border-radius: 50px;
+    background: #fff;
+    color: #000;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    box-shadow: 0 0 40px rgba(255,255,255,0.2);
+  }
+  .btn-main::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, transparent 30%, rgba(255,255,255,0.3));
+    transform: translateX(-100%);
+    transition: transform 0.5s;
+  }
+  .btn-main:hover::before { transform: translateX(100%); }
+  .btn-main:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 60px rgba(255,255,255,0.4);
+  }
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    font-family: 'Share Tech Mono', monospace;
+    text-transform: uppercase;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+  .scroll-arrow { font-size: 20px; }
+
+  /* ===================== STAFF SECTION ===================== */
+  .staff-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .staff-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .staff-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    transition: opacity 0.3s;
+    opacity: 0;
+  }
+  .staff-card.owner::before { background: linear-gradient(90deg, #fff, #aaa, #fff); }
+  .staff-card.manager::before { background: linear-gradient(90deg, #ccc, #888, #ccc); }
+  .staff-card.mod::before { background: linear-gradient(90deg, #aaa, #666, #aaa); }
+  .staff-card.helper::before { background: linear-gradient(90deg, #888, #444, #888); }
+  .staff-card:hover { transform: translateY(-4px); border-color: #444; }
+  .staff-card:hover::before { opacity: 1; }
+  .staff-avatar {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: var(--bg3);
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin: 0 auto 14px;
+    transition: all 0.3s;
+  }
+  .staff-card:hover .staff-avatar {
+    border-color: #666;
+    box-shadow: 0 0 20px rgba(255,255,255,0.1);
+  }
+  .staff-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .staff-role {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+  .staff-card.owner .staff-role { color: #e0e0e0; border-color: #555; }
+  .staff-card.manager .staff-role { color: #c0c0c0; border-color: #444; }
+  .staff-desc {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.5;
+    margin-top: 8px;
+  }
+  .role-header {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 22px;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    margin: 40px 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .role-header::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ===================== INFO SECTION ===================== */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+  .info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+  .info-card:hover { border-color: #444; transform: translateY(-2px); }
+  .info-card-icon {
+    font-size: 36px;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .info-card-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--white);
+    margin-bottom: 10px;
+    letter-spacing: 0.05em;
+  }
+  .info-card-text {
+    font-size: 15px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+  .server-box {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'Share Tech Mono', monospace;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .server-ip { font-size: 18px; color: var(--white); letter-spacing: 0.1em; }
+  .server-status {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: #888; letter-spacing: 0.1em;
+  }
+  .status-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #6b6b6b;
+    box-shadow: 0 0 8px #6b6b6b;
+    animation: blink 2s ease-in-out infinite;
+  }
+  @keyframes blink {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* ===================== RULES SECTION ===================== */
+  .rules-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .rule-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .rule-item::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--white);
+    transform: scaleY(0);
+    transition: transform 0.3s;
+    transform-origin: top;
+  }
+  .rule-item:hover { border-color: #444; padding-left: 28px; }
+  .rule-item:hover::before { transform: scaleY(1); }
+  .rule-num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 28px;
+    color: var(--text-muted);
+    min-width: 36px;
+    line-height: 1;
+    transition: color 0.3s;
+  }
+  .rule-item:hover .rule-num { color: var(--white); }
+  .rule-content h4 {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--white);
+    margin-bottom: 4px;
+    letter-spacing: 0.05em;
+  }
+  .rule-content p {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  /* ===================== HISTORY SECTION ===================== */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--white), transparent);
+    box-shadow: 0 0 10px rgba(255,255,255,0.2);
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 40px;
+    padding-left: 28px;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -38px;
+    top: 8px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--white);
+    box-shadow: 0 0 15px rgba(255,255,255,0.5);
+    transition: transform 0.3s;
+  }
+  .timeline-item:hover::before { transform: scale(1.5); }
+  .timeline-date {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .timeline-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--white);
+    margin-bottom: 8px;
+    letter-spacing: 0.05em;
+  }
+  .timeline-text {
+    font-size: 15px;
+    color: var(--text-dim);
+    line-height: 1.6;
+    max-width: 600px;
+  }
+  .achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+    margin-top: 60px;
+  }
+  .achievement-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s;
+  }
+  .achievement-card:hover {
+    border-color: #555;
+    transform: scale(1.03);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  }
+  .achievement-icon { font-size: 32px; margin-bottom: 10px; display: block; }
+  .achievement-title {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .achievement-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* ===================== DISCORD FLOAT ===================== */
+  #discord-float {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    z-index: 500;
+    animation: mainReveal 0.5s ease 4s both;
+  }
+  .discord-btn {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: #fff;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5), 0 0 30px rgba(255,255,255,0.15);
+    transition: all 0.3s;
+    text-decoration: none;
+    color: #000;
+    position: relative;
+  }
+  .discord-btn:hover {
+    transform: scale(1.15) rotate(-10deg);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.6), 0 0 50px rgba(255,255,255,0.25);
+  }
+  .discord-tooltip {
+    position: absolute;
+    right: 72px;
+    white-space: nowrap;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    color: var(--text);
+    opacity: 0;
+    transform: translateX(10px);
+    transition: all 0.3s;
+    pointer-events: none;
+  }
+  #discord-float:hover .discord-tooltip {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* ===================== ADMIN PANEL ===================== */
+  #admin-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 2000;
+    backdrop-filter: blur(8px);
+    align-items: center;
+    justify-content: center;
+  }
+  #admin-overlay.active { display: flex; }
+  .admin-modal {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px;
+    width: 90%;
+    max-width: 700px;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+  }
+  .admin-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 36px;
+    letter-spacing: 0.1em;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .admin-sub {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+    font-family: 'Share Tech Mono', monospace;
+  }
+  .admin-form { display: flex; flex-direction: column; gap: 16px; }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .admin-input, .admin-select, .admin-textarea {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: border 0.3s;
+    width: 100%;
+  }
+  .admin-input:focus, .admin-select:focus, .admin-textarea:focus {
+    border-color: #666;
+  }
+  .admin-select { appearance: none; cursor: pointer; }
+  .admin-textarea { resize: vertical; min-height: 80px; }
+  .btn-add {
+    padding: 12px;
+    border-radius: 10px;
+    background: var(--white);
+    color: #000;
+    border: none;
+    cursor: pointer;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: all 0.3s;
+  }
+  .btn-add:hover { transform: scale(1.02); box-shadow: 0 0 20px rgba(255,255,255,0.2); }
+  .admin-list { margin-top: 24px; display: flex; flex-direction: column; gap: 8px; }
+  .admin-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+  }
+  .admin-list-info { display: flex; align-items: center; gap: 12px; }
+  .admin-list-name { font-weight: 700; color: var(--white); }
+  .admin-list-role {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-family: 'Share Tech Mono', monospace;
+  }
+  .btn-del {
+    background: transparent;
+    border: 1px solid #333;
+    border-radius: 8px;
+    color: #666;
+    cursor: pointer;
+    padding: 6px 12px;
+    font-size: 13px;
+    transition: all 0.3s;
+  }
+  .btn-del:hover { border-color: #888; color: #fff; }
+  .btn-close-admin {
+    position: absolute; top: 16px; right: 16px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    width: 36px; height: 36px;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s;
+  }
+  .btn-close-admin:hover { border-color: #888; color: #fff; }
+
+  /* ===================== LOGIN SCREEN ===================== */
+  #login-screen {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+    text-align: center;
+  }
+  #login-screen.hidden { display: none; }
+  .login-icon { font-size: 48px; margin-bottom: 8px; }
+  .login-error {
+    color: #ff6b6b;
+    font-size: 13px;
+    font-family: 'Share Tech Mono', monospace;
+    display: none;
+  }
+  .login-error.active { display: block; }
+
+  /* ===================== FOOTER ===================== */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 20px;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+  }
+  .footer-text {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-family: 'Share Tech Mono', monospace;
+  }
+  .footer-admin-btn {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    padding: 6px 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+  .footer-admin-btn:hover { color: var(--text); border-color: #555; }
+
+  /* ===================== SCROLL ANIMATIONS ===================== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===================== TOAST ===================== */
+  #toast {
+    position: fixed;
+    bottom: 100px; right: 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 20px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--white);
+    z-index: 3000;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all 0.4s;
+    pointer-events: none;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+  }
+  #toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ===================== RESPONSIVE ===================== */
+  @media (max-width: 768px) {
+    #navbar { padding: 10px 16px; }
+    .nav-links { display: none; }
+    section { padding: 100px 20px 60px; }
+    .stats-grid { grid-template-columns: repeat(3, 1fr); }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; }
+    .hamburger { display: flex !important; }
+  }
+
+  /* Hamburger for mobile */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px;
+  }
+  .hamburger span {
+    width: 22px; height: 2px;
+    background: var(--text);
+    border-radius: 2px;
+    transition: all 0.3s;
+    display: block;
+  }
+
+  /* Mobile nav */
+  #mobile-nav {
+    display: none;
+    position: fixed;
+    inset: 0; top: 64px;
+    background: rgba(10,10,10,0.97);
+    z-index: 999;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    backdrop-filter: blur(20px);
+  }
+  #mobile-nav.open { display: flex; }
+  #mobile-nav a {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 36px;
+    letter-spacing: 0.15em;
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  #mobile-nav a:hover { color: var(--white); }
+
+  /* Glitch effect on title */
+  .glitch {
+    position: relative;
+    display: inline-block;
+  }
+  .glitch::before, .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    font-family: 'Bebas Neue', cursive;
+    font-size: inherit;
+    letter-spacing: inherit;
+    color: #fff;
+    clip: rect(0,0,0,0);
+  }
+  .glitch::before {
+    animation: glitch1 4s infinite;
+    text-shadow: -2px 0 rgba(255,255,255,0.3);
+  }
+  .glitch::after {
+    animation: glitch2 4s infinite;
+    text-shadow: 2px 0 rgba(200,200,200,0.3);
+  }
+  @keyframes glitch1 {
+    0%,95%,100% { clip: rect(0,9999px,0,0); }
+    96% { clip: rect(20px,9999px,60px,0); transform: skewX(-5deg); }
+    97% { clip: rect(80px,9999px,120px,0); transform: skewX(3deg); }
+    98% { clip: rect(40px,9999px,90px,0); transform: skewX(-2deg); }
+  }
+  @keyframes glitch2 {
+    0%,92%,100% { clip: rect(0,9999px,0,0); }
+    93% { clip: rect(60px,9999px,100px,0); transform: skewX(4deg); }
+    94% { clip: rect(10px,9999px,50px,0); transform: skewX(-3deg); }
+    95% { clip: rect(90px,9999px,140px,0); transform: skewX(2deg); }
+  }
+
+  /* Noise texture overlay */
+  .noise {
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+  }
+</style>
+</head>
+<body>
+<div class="noise"></div>
+
+<!-- PARTICLES -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- INTRO -->
+<div id="intro">
+  <div class="intro-scan"></div>
+  <div class="intro-eagle">🦅</div>
+  <div class="intro-title">CLAN CRACK</div>
+  <div class="intro-sub">⚔ &nbsp; Minecraft Community &nbsp; ⚔</div>
+  <div class="intro-bar"><div class="intro-bar-fill"></div></div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo"><span>🦅</span> CRACK</a>
+  <ul class="nav-links">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#staff">Staff</a></li>
+    <li><a href="#info">Info</a></li>
+    <li><a href="#rules">Reglas</a></li>
+    <li><a href="#history">Historia</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="btn-theme" id="themeToggle" title="Cambiar tema">🌙</button>
+    <button class="hamburger" id="hamburgerBtn">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="https://discord.gg/FTrKUBg22z" target="_blank" class="btn-discord-nav">
+      💬 Discord
+    </a>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div id="mobile-nav">
+  <a href="#home">Home</a>
+  <a href="#staff">Staff</a>
+  <a href="#info">Info</a>
+  <a href="#rules">Reglas</a>
+  <a href="#history">Historia</a>
+</div>
+
+<main>
+  <!-- ====== HOME ====== -->
+  <section id="home">
+    <div class="home-eagle">🦅</div>
+    <h1 class="hero-title glitch" data-text="CLAN CRACK">CLAN CRACK</h1>
+    <p class="hero-sub">⚔ &nbsp; La élite de Minecraft &nbsp; ⚔</p>
+
+    <div class="stats-grid reveal">
+      <div class="stat-card">
+        <span class="stat-num" id="counter-members">0</span>
+        <span class="stat-label">Miembros</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" id="counter-wins">0</span>
+        <span class="stat-label">Victorias</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" id="counter-staff">0</span>
+        <span class="stat-label">Staff</span>
+      </div>
+    </div>
+
+    <a href="https://discord.gg/FTrKUBg22z" target="_blank" class="btn-main reveal">
+      <span>💬</span> Únete al Discord
+    </a>
+
+    <div class="scroll-hint">
+      <div class="scroll-arrow">↓</div>
+      <span>Explorar</span>
+    </div>
+  </section>
+
+  <!-- ====== STAFF ====== -->
+  <section id="staff">
+    <span class="section-tag">Equipo</span>
+    <h2 class="section-title reveal">STAFF LIST</h2>
+    <div class="section-divider"></div>
+    <div id="staff-container"></div>
+  </section>
+
+  <!-- ====== INFO ====== -->
+  <section id="info">
+    <span class="section-tag">Acerca de</span>
+    <h2 class="section-title reveal">INFORMACIÓN</h2>
+    <div class="section-divider"></div>
+
+    <div class="info-grid">
+      <div class="info-card reveal">
+        <span class="info-card-icon">⚔️</span>
+        <div class="info-card-title">¿Qué es Clan Crack?</div>
+        <p class="info-card-text">Clan Crack es una comunidad de élite de Minecraft formada por jugadores apasionados que buscan competir y crecer juntos en el servidor.</p>
+      </div>
+      <div class="info-card reveal">
+        <span class="info-card-icon">🌐</span>
+        <div class="info-card-title">Servidor</div>
+        <p class="info-card-text">Jugamos en servidores competitivos de PvP, SkyWars, BedWars y modalidades personalizadas. Siempre buscando el challenge máximo.</p>
+      </div>
+      <div class="info-card reveal">
+        <span class="info-card-icon">📋</span>
+        <div class="info-card-title">Requisitos</div>
+        <p class="info-card-text">Buscamos jugadores activos, con buena actitud y ganas de mejorar. Mínimo nivel intermedio en PvP. Únete al Discord para postular.</p>
+      </div>
+      <div class="info-card reveal">
+        <span class="info-card-icon">🤝</span>
+        <div class="info-card-title">Comunidad</div>
+        <p class="info-card-text">Más que un clan, somos una familia. Eventos semanales, torneos internos, sesiones de entrenamiento y mucho contenido para todos.</p>
+      </div>
+      <div class="info-card reveal">
+        <span class="info-card-icon">🏆</span>
+        <div class="info-card-title">Competencia</div>
+        <p class="info-card-text">Participamos en torneos de alto nivel y representamos al clan con orgullo. Cada miembro es un guerrero de élite en el campo de batalla.</p>
+      </div>
+      <div class="info-card reveal">
+        <span class="info-card-icon">📣</span>
+        <div class="info-card-title">Redes</div>
+        <p class="info-card-text">Síguenos en nuestras redes y únete a nuestro Discord para estar al tanto de todos los eventos, noticias y actualizaciones del clan.</p>
+      </div>
+    </div>
+
+    <div class="server-box reveal">
+      <div>
+        <div style="font-size:11px;letter-spacing:.3em;color:var(--text-muted);margin-bottom:6px;">SERVIDOR OFICIAL</div>
+        <div class="server-ip">play.clancrack.net</div>
+      </div>
+      <div class="server-status">
+        <div class="status-dot"></div>
+        <span>ACTIVO</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== RULES ====== -->
+  <section id="rules">
+    <span class="section-tag">Normativa</span>
+    <h2 class="section-title reveal">REGLAS</h2>
+    <div class="section-divider"></div>
+
+    <ul class="rules-list">
+      <li class="rule-item reveal">
+        <span class="rule-num">01</span>
+        <div class="rule-content">
+          <h4>Respeto absoluto</h4>
+          <p>Tratar con respeto a todos los miembros del clan, ya sea en el chat, voz o cualquier plataforma oficial. El irrespeto tiene consecuencias inmediatas.</p>
+        </div>
+      </li>
+      <li class="rule-item reveal">
+        <span class="rule-num">02</span>
+        <div class="rule-content">
+          <h4>No hacks ni trampas</h4>
+          <p>Queda estrictamente prohibido el uso de hacks, mods ilegales o cualquier trampa. El clan Crack basa su reputación en el juego limpio y la habilidad real.</p>
+        </div>
+      </li>
+      <li class="rule-item reveal">
+        <span class="rule-num">03</span>
+        <div class="rule-content">
+          <h4>Actividad obligatoria</h4>
+          <p>Se requiere una actividad mínima semanal. Si vas a ausentarte, avisa en el Discord. La inactividad sin aviso resulta en kick automático tras 14 días.</p>
+        </div>
+      </li>
+      <li class="rule-item reveal">
+        <span class="rule-num">04</span>
+        <div class="rule-content">
+          <h4>Representación del clan</h4>
+          <p>Al usar la etiqueta [CRACK] eres embajador del clan. Mantén una actitud positiva en todos los servidores. Lo que hagas refleja a todos los miembros.</p>
+        </div>
+      </li>
+      <li class="rule-item reveal">
+        <span class="rule-num">05</span>
+        <div class="rule-content">
+          <h4>Lealtad</h4>
+          <p>No puedes pertenecer a otro clan mientras estés en Crack. La lealtad es fundamental para el equipo. Se hace una excepción solo con autorización del Owner.</p>
+        </div>
+      </li>
+      <li class="rule-item reveal">
+        <span class="rule-num">06</span>
+        <div class="rule-content">
+          <h4>Seguir al Staff</h4>
+          <p>Las decisiones del staff son finales. Si no estás de acuerdo con alguna decisión, puedes apelar de manera respetuosa en el canal correspondiente del Discord.</p>
+        </div>
+      </li>
+      <li class="rule-item reveal">
+        <span class="rule-num">07</span>
+        <div class="rule-content">
+          <h4>No spam ni publicidad</h4>
+          <p>Está prohibido hacer spam, publicidad de otros servidores o clanes, y contenido ofensivo en cualquier canal del Discord oficial del clan.</p>
+        </div>
+      </li>
+      <li class="rule-item reveal">
+        <span class="rule-num">08</span>
+        <div class="rule-content">
+          <h4>Divertirse</h4>
+          <p>Somos una comunidad para disfrutar. Participa en eventos, ayuda a nuevos miembros y contribuye a que Clan Crack sea el mejor lugar para jugar Minecraft.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ====== HISTORY ====== -->
+  <section id="history">
+    <span class="section-tag">Legado</span>
+    <h2 class="section-title reveal">HISTORIA &amp; LOGROS</h2>
+    <div class="section-divider"></div>
+
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-date">// FUNDACIÓN — 2022</div>
+        <div class="timeline-title">El Origen del Clan</div>
+        <p class="timeline-text">Clan Crack nació de un pequeño grupo de amigos con una visión clara: dominar los servidores de Minecraft. Lo que empezó como 5 jugadores se convirtió en algo mucho más grande.</p>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-date">// CRECIMIENTO — 2023</div>
+        <div class="timeline-title">Expansión y Primeras Victorias</div>
+        <p class="timeline-text">El clan creció exponencialmente. Primeros torneos ganados, nuevo servidor oficial y la formación del primer equipo de staff profesional. La comunidad de Discord superó los 100 miembros.</p>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-date">// CONSOLIDACIÓN — 2024</div>
+        <div class="timeline-title">La Élite se Forma</div>
+        <p class="timeline-text">Año de consolidación total. Implementación del sistema de rangos, torneos internos semanales y alianzas estratégicas con otros clanes de la región. Crack se vuelve nombre conocido.</p>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-date">// ACTUALIDAD — 2025</div>
+        <div class="timeline-title">La Era Dorada</div>
+        <p class="timeline-text">Hoy Clan Crack es una de las comunidades más respetadas. Con cientos de miembros activos, staff dedicado y una historia de victorias que habla por sí sola. El futuro es nuestro.</p>
+      </div>
+    </div>
+
+    <h3 class="role-header reveal" style="margin-top:60px;">LOGROS</h3>
+    <div class="achievements-grid">
+      <div class="achievement-card reveal">
+        <span class="achievement-icon">🏆</span>
+        <div class="achievement-title">Campeones S1</div>
+        <div class="achievement-desc">Torneo Regional 2022</div>
+      </div>
+      <div class="achievement-card reveal">
+        <span class="achievement-icon">⚔️</span>
+        <div class="achievement-title">Top PvP</div>
+        <div class="achievement-desc">Ranking Nacional #3</div>
+      </div>
+      <div class="achievement-card reveal">
+        <span class="achievement-icon">👥</span>
+        <div class="achievement-title">500+ Miembros</div>
+        <div class="achievement-desc">Comunidad activa</div>
+      </div>
+      <div class="achievement-card reveal">
+        <span class="achievement-icon">🌟</span>
+        <div class="achievement-title">Staff Award</div>
+        <div class="achievement-desc">Mejor gestión 2023</div>
+      </div>
+      <div class="achievement-card reveal">
+        <span class="achievement-icon">🛡️</span>
+        <div class="achievement-title">Clan Limpio</div>
+        <div class="achievement-desc">0 sanciones externas</div>
+      </div>
+      <div class="achievement-card reveal">
+        <span class="achievement-icon">🔥</span>
+        <div class="achievement-title">Racha Épica</div>
+        <div class="achievement-desc">50 victorias seguidas</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- DISCORD FLOAT -->
+<div id="discord-float">
+  <div class="discord-tooltip">Unirse al Discord</div>
+  <a href="https://discord.gg/FTrKUBg22z" target="_blank" class="discord-btn" title="Discord">💬</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">🦅 CLAN CRACK</div>
+  <div class="footer-text">© 2025 Clan Crack — Todos los derechos reservados</div>
+  <button class="footer-admin-btn" id="openAdmin">⚙ Panel Admin</button>
+</footer>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- ADMIN OVERLAY -->
+<div id="admin-overlay">
+  <div class="admin-modal">
+    <button class="btn-close-admin" id="closeAdmin">✕</button>
+
+    <!-- LOGIN -->
+    <div id="login-screen">
+      <div class="login-icon">🔐</div>
+      <div class="admin-title">ACCESO RESTRINGIDO</div>
+      <div class="admin-sub">// ingresa la contraseña del panel</div>
+      <input type="password" class="admin-input" id="adminPass" placeholder="Contraseña...">
+      <div class="login-error" id="loginError">⚠ Contraseña incorrecta</div>
+      <button class="btn-add" id="loginBtn">ENTRAR</button>
+    </div>
+
+    <!-- PANEL -->
+    <div id="admin-panel" class="hidden" style="display:none;">
+      <div class="admin-title">PANEL ADMIN</div>
+      <div class="admin-sub">// gestión del staff list</div>
+      <div class="admin-form">
+        <div class="form-row">
+          <input type="text" class="admin-input" id="newName" placeholder="Nombre del miembro">
+          <select class="admin-select" id="newRole">
+            <option value="owner">👑 Owner</option>
+            <option value="manager">⭐ Manager</option>
+            <option value="mod">🛡️ Moderador</option>
+            <option value="helper">🔧 Helper</option>
+          </select>
+        </div>
+        <input type="text" class="admin-input" id="newEmoji" placeholder="Emoji (ej: 🎮)">
+        <textarea class="admin-textarea" id="newDesc" placeholder="Descripción breve..."></textarea>
+        <button class="btn-add" id="addStaffBtn">+ AGREGAR AL STAFF</button>
+      </div>
+      <h4 style="margin-top:24px;color:var(--text-dim);font-size:13px;letter-spacing:.2em;font-family:'Share Tech Mono',monospace;">STAFF ACTUAL</h4>
+      <div class="admin-list" id="adminStaffList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===================== PARTICLES =====================
+const canvas = document.getElementById('particles-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+let W, H;
+
+function resizeCanvas() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * W;
+    this.y = Math.random() * H;
+    this.size = Math.random() * 1.5 + 0.3;
+    this.speed = Math.random() * 0.4 + 0.1;
+    this.angle = Math.random() * Math.PI * 2;
+    this.vx = Math.cos(this.angle) * this.speed;
+    this.vy = Math.sin(this.angle) * this.speed;
+    this.opacity = Math.random() * 0.5 + 0.1;
+    this.life = Math.random() * 200 + 100;
+    this.maxLife = this.life;
+  }
+  update() {
+    this.x += this.vx;
+    this.y += this.vy;
+    this.life--;
+    if (this.life <= 0 || this.x < 0 || this.x > W || this.y < 0 || this.y > H) this.reset();
+  }
+  draw() {
+    const alpha = (this.life / this.maxLife) * this.opacity;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+    ctx.fill();
+  }
+}
+
+for (let i = 0; i < 120; i++) particles.push(new Particle());
+
+// Connection lines
+function drawConnections() {
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if (dist < 100) {
+        const alpha = (1 - dist/100) * 0.06;
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.strokeStyle = `rgba(255,255,255,${alpha})`;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+  }
+}
+
+function animParticles() {
+  ctx.clearRect(0, 0, W, H);
+  particles.forEach(p => { p.update(); p.draw(); });
+  drawConnections();
+  requestAnimationFrame(animParticles);
+}
+animParticles();
+
+// ===================== STAFF DATA =====================
+const defaultStaff = [
+  { name: 'xCrackOwner', role: 'owner', emoji: '👑', desc: 'Fundador y líder supremo del clan. Visionario, estratega y el jugador más temido.' },
+  { name: 'ShadowManager', role: 'manager', emoji: '⭐', desc: 'Mano derecha del Owner. Coordina al equipo y mantiene el orden en la comunidad.' },
+  { name: 'StormManager', role: 'manager', emoji: '⭐', desc: 'Co-manager y organizador de eventos. El cerebro detrás de los torneos internos.' },
+  { name: 'PhantomMod', role: 'mod', emoji: '🛡️', desc: 'Moderador principal. Vela por el cumplimiento de las reglas en todos los canales.' },
+  { name: 'BlitzMod', role: 'mod', emoji: '🛡️', desc: 'Moderador de PvP. Árbitro oficial en duelos y torneos competitivos del clan.' },
+  { name: 'VortexHelper', role: 'helper', emoji: '🔧', desc: 'Helper dedicado. Primer punto de contacto para nuevos miembros del Discord.' },
+  { name: 'NovaCraft', role: 'helper', emoji: '🔧', desc: 'Helper y streamer del clan. Crea contenido y guías para la comunidad.' },
+];
+
+let staffData = JSON.parse(localStorage.getItem('clancrack_staff') || 'null') || defaultStaff;
+
+function saveStaff() {
+  localStorage.setItem('clancrack_staff', JSON.stringify(staffData));
+}
+
+const roleOrder = ['owner','manager','mod','helper'];
+const roleLabels = { owner:'👑 Owner', manager:'⭐ Manager', mod:'🛡️ Moderador', helper:'🔧 Helper' };
+const roleClass = { owner:'owner', manager:'manager', mod:'mod', helper:'helper' };
+
+function renderStaff() {
+  const container = document.getElementById('staff-container');
+  container.innerHTML = '';
+  roleOrder.forEach(role => {
+    const members = staffData.filter(m => m.role === role);
+    if (!members.length) return;
+    const header = document.createElement('div');
+    header.className = 'role-header reveal';
+    header.textContent = roleLabels[role];
+    container.appendChild(header);
+    const grid = document.createElement('div');
+    grid.className = 'staff-grid';
+    members.forEach(m => {
+      const card = document.createElement('div');
+      card.className = `staff-card ${roleClass[role]} reveal`;
+      card.innerHTML = `
+        <div class="staff-avatar">${m.emoji || '⚔️'}</div>
+        <div class="staff-name">${m.name}</div>
+        <span class="staff-role">${roleLabels[m.role]}</span>
+        <p class="staff-desc">${m.desc || ''}</p>
+      `;
+      grid.appendChild(card);
+    });
+    container.appendChild(grid);
+  });
+  observeReveal();
+}
+
+renderStaff();
+
+// ===================== COUNTERS =====================
+function animCounter(id, target, suffix='') {
+  const el = document.getElementById(id);
+  let current = 0;
+  const step = Math.ceil(target / 60);
+  const timer = setInterval(() => {
+    current = Math.min(current + step, target);
+    el.textContent = current + suffix;
+    if (current >= target) clearInterval(timer);
+  }, 30);
+}
+
+let countersStarted = false;
+function startCounters() {
+  if (countersStarted) return;
+  countersStarted = true;
+  animCounter('counter-members', staffData.length > 10 ? staffData.length * 30 : 247);
+  animCounter('counter-wins', 1842);
+  animCounter('counter-staff', staffData.length);
+}
+
+// ===================== SCROLL REVEAL =====================
+function observeReveal() {
+  const elements = document.querySelectorAll('.reveal:not(.visible)');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        observer.unobserve(e.target);
+        if (e.target.closest('#home')) startCounters();
+      }
+    });
+  }, { threshold: 0.1 });
+  elements.forEach(el => observer.observe(el));
+}
+observeReveal();
+
+// Start counters when home visible
+const homeObs = new IntersectionObserver((entries) => {
+  if (entries[0].isIntersecting) startCounters();
+}, { threshold: 0.3 });
+homeObs.observe(document.getElementById('home'));
+
+// ===================== NAVBAR ACTIVE =====================
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 150) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+
+// ===================== THEME TOGGLE =====================
+const themeBtn = document.getElementById('themeToggle');
+let isDark = true;
+themeBtn.addEventListener('click', () => {
+  isDark = !isDark;
+  document.body.classList.toggle('light', !isDark);
+  themeBtn.textContent = isDark ? '🌙' : '☀️';
+});
+
+// ===================== HAMBURGER =====================
+const hamburgerBtn = document.getElementById('hamburgerBtn');
+const mobileNav = document.getElementById('mobile-nav');
+hamburgerBtn.addEventListener('click', () => {
+  mobileNav.classList.toggle('open');
+});
+mobileNav.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => mobileNav.classList.remove('open'));
+});
+
+// ===================== TOAST =====================
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+// ===================== ADMIN PANEL =====================
+const adminOverlay = document.getElementById('admin-overlay');
+const loginScreen = document.getElementById('login-screen');
+const adminPanel = document.getElementById('admin-panel');
+const ADMIN_PASS = 'ControlPanelClanCrackUncrack';
+
+document.getElementById('openAdmin').addEventListener('click', () => {
+  adminOverlay.classList.add('active');
+  loginScreen.style.display = 'flex';
+  loginScreen.style.flexDirection = 'column';
+  adminPanel.style.display = 'none';
+  document.getElementById('adminPass').value = '';
+  document.getElementById('loginError').classList.remove('active');
+});
+document.getElementById('closeAdmin').addEventListener('click', () => {
+  adminOverlay.classList.remove('active');
+});
+adminOverlay.addEventListener('click', e => {
+  if (e.target === adminOverlay) adminOverlay.classList.remove('active');
+});
+
+document.getElementById('loginBtn').addEventListener('click', () => {
+  const pass = document.getElementById('adminPass').value;
+  if (pass === ADMIN_PASS) {
+    loginScreen.style.display = 'none';
+    adminPanel.style.display = 'block';
+    renderAdminList();
+  } else {
+    document.getElementById('loginError').classList.add('active');
+    document.getElementById('adminPass').value = '';
+  }
+});
+document.getElementById('adminPass').addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('loginBtn').click();
+});
+
+function renderAdminList() {
+  const list = document.getElementById('adminStaffList');
+  list.innerHTML = '';
+  staffData.forEach((m, i) => {
+    const item = document.createElement('div');
+    item.className = 'admin-list-item';
+    item.innerHTML = `
+      <div class="admin-list-info">
+        <span style="font-size:20px">${m.emoji || '⚔️'}</span>
+        <div>
+          <div class="admin-list-name">${m.name}</div>
+          <div class="admin-list-role">${roleLabels[m.role]}</div>
+        </div>
+      </div>
+      <button class="btn-del" data-idx="${i}">Eliminar</button>
+    `;
+    list.appendChild(item);
+  });
+  list.querySelectorAll('.btn-del').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = parseInt(btn.dataset.idx);
+      staffData.splice(idx, 1);
+      saveStaff();
+      renderAdminList();
+      renderStaff();
+      showToast('✓ Miembro eliminado del staff');
+    });
+  });
+}
+
+document.getElementById('addStaffBtn').addEventListener('click', () => {
+  const name = document.getElementById('newName').value.trim();
+  const role = document.getElementById('newRole').value;
+  const emoji = document.getElementById('newEmoji').value.trim() || '⚔️';
+  const desc = document.getElementById('newDesc').value.trim();
+  if (!name) { showToast('⚠ Ingresa un nombre'); return; }
+  staffData.push({ name, role, emoji, desc });
+  saveStaff();
+  renderAdminList();
+  renderStaff();
+  document.getElementById('newName').value = '';
+  document.getElementById('newEmoji').value = '';
+  document.getElementById('newDesc').value = '';
+  showToast('✓ Staff agregado correctamente');
+  document.getElementById('counter-staff').textContent = staffData.length;
+});
+
+// ===================== ADMIN ROUTE =====================
+if (window.location.hash === '#admin' || window.location.pathname.includes('/admin')) {
+  setTimeout(() => document.getElementById('openAdmin').click(), 4000);
+}
+
+// ===================== CURSOR EFFECT =====================
+let cursorTrail = [];
+document.addEventListener('mousemove', (e) => {
+  cursorTrail.push({ x: e.clientX, y: e.clientY, life: 1 });
+  if (cursorTrail.length > 8) cursorTrail.shift();
+});
+
+// Draw cursor trail in particles canvas
+function drawTrail() {
+  cursorTrail.forEach((p, i) => {
+    p.life -= 0.12;
+    if (p.life > 0) {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, (i/cursorTrail.length) * 3, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(255,255,255,${p.life * 0.15})`;
+      ctx.fill();
+    }
+  });
+  cursorTrail = cursorTrail.filter(p => p.life > 0);
+}
+
+// Override particle animation to include trail
+function animAll() {
+  ctx.clearRect(0, 0, W, H);
+  particles.forEach(p => { p.update(); p.draw(); });
+  drawConnections();
+  drawTrail();
+  requestAnimationFrame(animAll);
+}
+// Cancel old animation and start new one with trail
+animAll();
+
+</script>
+</body>
+</html>
